@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Administration — Docs — PermaShip.ai</title>
+  <meta name="description" content="Knowledge base, project rules, git credentials, members, API keys, audit log, and billing.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="settings" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== Settings & Administration ====== -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">Settings &amp; Administration</h1>
+
+        <!-- Knowledge Base -->
+        <h2 id="knowledge-base" class="text-2xl font-bold mt-12 mb-4">Knowledge Base</h2>
+        <p>
+          Store reference documents that PermaShip reads during execution &mdash; coding standards, architecture docs, style guides, and API references.
+        </p>
+        <p class="mt-4">
+          Click <strong>Add Document</strong> to create an entry. Provide a <strong>title</strong>, <strong>content</strong> (any text format), and an optional <strong>source label</strong>.
+        </p>
+        <p class="mt-4">
+          Documents are <strong>versioned automatically</strong> &mdash; each edit increments the version number.
+        </p>
+        <p class="mt-4">
+          Each document appears as a card showing its <strong>title</strong>, <strong>source badge</strong>, <strong>version</strong>, <strong>content preview</strong>, and <strong>last updated</strong> timestamp. Click a card to view the full document, then <strong>Edit</strong> or <strong>Delete</strong> as needed.
+        </p>
+
+        <div class="mt-6 mb-8">
+          <img src="images/knowledge-base.png" alt="Knowledge base with versioned documents for coding standards and architecture guides" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <!-- Project Rules -->
+        <h2 id="project-rules" class="text-2xl font-bold mt-12 mb-4">Project Rules</h2>
+        <p>
+          Project rules are instructions injected into every AI job. Define them at the <strong>Org</strong> or <strong>Project</strong> level under Settings.
+        </p>
+        <p class="mt-4">Examples:</p>
+        <ul class="mt-2 space-y-2">
+          <li><em>"Always use the internal @company/logger package for all logging."</em></li>
+          <li><em>"Database queries must use Drizzle and never raw SQL strings."</em></li>
+          <li><em>"All new API endpoints must include OpenAPI documentation annotations."</em></li>
+          <li><em>"Always use conventional commits."</em></li>
+          <li><em>"Tests must use the @fast-check library for property-based testing."</em></li>
+        </ul>
+        <p class="mt-4">
+          Rules ensure PermaShip knows your internal systems and conventions, producing code that follows your team's standards from the start.
+        </p>
+
+        <!-- Git Credentials -->
+        <h2 id="settings" class="text-2xl font-bold mt-12 mb-4">Git Credentials</h2>
+        <p>
+          Manage Personal Access Tokens (PATs) for GitHub and GitLab. Credentials follow a hierarchy:
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li><strong>Project-level</strong> (green "Custom" badge) &mdash; used first</li>
+          <li><strong>Org-level</strong> (blue badge) &mdash; fallback</li>
+          <li><strong>Platform default</strong> (gray badge) &mdash; system fallback</li>
+        </ul>
+        <p class="mt-4">
+          For each provider you can <strong>set an override</strong>, <strong>rotate the token</strong>, or <strong>remove the override</strong> to fall back to the next level.
+        </p>
+
+        <!-- Project Settings -->
+        <h3 id="project-settings" class="text-xl font-semibold mt-8 mb-3">Project Settings</h3>
+        <p>
+          A key-value store for custom project configuration. Values stored here are accessible to pipeline steps during execution.
+        </p>
+
+        <!-- Members & Roles -->
+        <h2 id="members" class="text-2xl font-bold mt-12 mb-4">Members &amp; Roles</h2>
+
+        <h3 id="organization-members" class="text-xl font-semibold mt-8 mb-3">Organization Members</h3>
+        <p>
+          Invite members by email and assign a role: <strong>Owner</strong>, <strong>Admin</strong>, <strong>Editor</strong>, or <strong>Viewer</strong>. If the invited email doesn't have an existing account, one is auto-created with a temporary password &mdash; copy it immediately as it will not be shown again.
+        </p>
+
+        <h3 id="project-members" class="text-xl font-semibold mt-8 mb-3">Project Members</h3>
+        <p>
+          Project-level access is managed separately from organization membership. Each project member is assigned one of the following roles:
+        </p>
+        <div class="overflow-x-auto mt-4">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>View</th>
+                <th>Create Tickets</th>
+                <th>Manage Settings</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Viewer</strong></td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Developer</strong></td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Admin</strong></td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 mb-8">
+          <img src="images/members.png" alt="Project members with role assignments and access levels" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <!-- API Keys -->
+        <h2 id="api-keys" class="text-2xl font-bold mt-12 mb-4">API Keys</h2>
+        <p>
+          Create API keys for programmatic access to the PermaShip API. Enter a <strong>name</strong> and select one or more <strong>scopes</strong>:
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li><code>read</code> &mdash; Read-only access to tickets, projects, and stats</li>
+          <li><code>write</code> &mdash; Create and update tickets, manage repositories</li>
+          <li><code>admin</code> &mdash; Full access including member and settings management</li>
+        </ul>
+        <div class="docs-callout mt-6">
+          <p>
+            The full API key is shown <strong>only once</strong> at creation time. Copy it immediately. Keys use the format <code>cc_</code> followed by a hex string.
+          </p>
+        </div>
+        <p class="mt-4">
+          To revoke a key, click <strong>Revoke</strong> &mdash; the key is immediately invalidated and can no longer be used.
+        </p>
+
+        <!-- Audit Log -->
+        <h2 id="audit-log" class="text-2xl font-bold mt-12 mb-4">Audit Log</h2>
+        <p>
+          Track all changes across your organization. See <strong>who</strong> did <strong>what</strong>, and <strong>when</strong>. Results are paginated at 50 entries per page.
+        </p>
+        <p class="mt-4">
+          Filter by <strong>action</strong> (e.g. <code>ticket.created</code>, <code>member.invited</code>), <strong>entity type</strong>, or <strong>date range</strong>.
+        </p>
+        <div class="overflow-x-auto mt-6">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tickets</strong></td>
+                <td>created, failed, retried, deleted</td>
+              </tr>
+              <tr>
+                <td><strong>Human Requests</strong></td>
+                <td>resolved, expired</td>
+              </tr>
+              <tr>
+                <td><strong>Members</strong></td>
+                <td>invited, role_changed, removed</td>
+              </tr>
+              <tr>
+                <td><strong>Projects</strong></td>
+                <td>created, updated</td>
+              </tr>
+              <tr>
+                <td><strong>Settings</strong></td>
+                <td>updated</td>
+              </tr>
+              <tr>
+                <td><strong>Step Configs</strong></td>
+                <td>updated</td>
+              </tr>
+              <tr>
+                <td><strong>Pipelines</strong></td>
+                <td>created, updated</td>
+              </tr>
+              <tr>
+                <td><strong>Approval Policies</strong></td>
+                <td>created, updated</td>
+              </tr>
+              <tr>
+                <td><strong>Repos</strong></td>
+                <td>connected, disconnected</td>
+              </tr>
+              <tr>
+                <td><strong>Secrets</strong></td>
+                <td>created, deleted</td>
+              </tr>
+              <tr>
+                <td><strong>Scheduled Tasks</strong></td>
+                <td>created, updated, deleted</td>
+              </tr>
+              <tr>
+                <td><strong>Integrations</strong></td>
+                <td>connected, disconnected</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 mb-8">
+          <img src="images/audit-log.png" alt="Audit log showing tracked actions with filters by type, entity, and date range" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <!-- Billing & Usage -->
+        <h2 id="billing" class="text-2xl font-bold mt-12 mb-4">Billing &amp; Usage</h2>
+        <p>
+          The Billing page shows your organization's current usage across the following metrics:
+        </p>
+        <div class="overflow-x-auto mt-4">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tickets</strong></td>
+                <td>Monthly count vs limit</td>
+              </tr>
+              <tr>
+                <td><strong>Tokens</strong></td>
+                <td>Usage vs monthly budget</td>
+              </tr>
+              <tr>
+                <td><strong>Seats</strong></td>
+                <td>Members vs max seats</td>
+              </tr>
+              <tr>
+                <td><strong>Repos</strong></td>
+                <td>Connected repos vs max</td>
+              </tr>
+              <tr>
+                <td><strong>Concurrent Jobs</strong></td>
+                <td>Running vs concurrency limit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="managing-subscription" class="text-xl font-semibold mt-8 mb-3">Managing Your Subscription</h3>
+        <p>
+          Upgrade or change plans (<strong>Free</strong>, <strong>Starter</strong>, <strong>Team</strong>, <strong>Enterprise</strong>) via Stripe. Click <strong>Manage billing</strong> to update payment methods and view invoices.
+        </p>
+
+        <h3 id="data-export" class="text-xl font-semibold mt-8 mb-3">Data Export &amp; Account Deletion</h3>
+        <p>
+          Export your full organization data as JSON (secrets are excluded from the export). To delete your organization, initiate the process from the Billing page &mdash; a <strong>30-day grace period</strong> applies before permanent deletion.
+        </p>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

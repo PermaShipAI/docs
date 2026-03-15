@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repositories & CI — Docs — PermaShip.ai</title>
+  <meta name="description" content="Manage connected repositories, set up CI webhooks, and configure the automatic feedback loop.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="repositories" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== REPOSITORIES & CI ====== -->
+        <section class="mb-16">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Repositories &amp; CI</h1>
+          <p class="text-lg mb-8 max-w-2xl">
+            Connect your git repositories, configure CI webhooks, and let PermaShip close the loop between code pushes and pipeline results automatically.
+          </p>
+        </section>
+
+        <!-- ====== MANAGING REPOSITORIES ====== -->
+        <section id="repositories" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Managing Repositories</h2>
+          <p>
+            The <strong>Repos</strong> page controls which git repositories your project works with. Every ticket that produces code needs at least one connected repo so PermaShip knows where to push branches and open pull requests.
+          </p>
+
+          <h3 class="text-xl font-semibold mt-8 mb-4">Connection Methods</h3>
+          <p>There are three ways to connect a repository:</p>
+          <ul class="mt-3 space-y-2">
+            <li><strong>GitHub</strong> tab &mdash; Select from repositories accessible via your connected GitHub account.</li>
+            <li><strong>GitLab</strong> tab &mdash; Select from repositories accessible via your connected GitLab account.</li>
+            <li><strong>Manual</strong> &mdash; Enter a repo key, provider, remote URL, and default branch by hand.</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold mt-8 mb-4">Connected Repos Table</h3>
+          <p>Once connected, repositories appear in a table with the following columns:</p>
+          <div class="overflow-x-auto mt-4">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Column</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Key</strong></td><td>Unique identifier for the repository within the project</td></tr>
+                <tr><td><strong>Provider</strong></td><td>GitHub or GitLab</td></tr>
+                <tr><td><strong>URL</strong></td><td>Remote URL of the repository</td></tr>
+                <tr><td><strong>Default Branch</strong></td><td>Branch used as the base for new work (e.g. <code>main</code>)</td></tr>
+                <tr><td><strong>Webhook Secret</strong></td><td>The <code>whsec_</code>-prefixed secret used to verify CI webhooks</td></tr>
+                <tr><td><strong>Connected</strong></td><td>Date the repository was linked</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-6 mb-8">
+            <img src="images/repositories.png" alt="Connected repositories table showing provider, branch, and webhook secret" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+          </div>
+
+          <p class="mt-6">From the table you can:</p>
+          <ul class="mt-3 space-y-2">
+            <li>Change the <strong>default branch</strong> at any time.</li>
+            <li>Copy or regenerate the <strong>webhook secret</strong> (secrets always carry the <code>whsec_</code> prefix).</li>
+            <li><strong>Disconnect</strong> a repository when it is no longer needed.</li>
+          </ul>
+        </section>
+
+        <!-- ====== CI WEBHOOKS ====== -->
+        <section id="ci-webhooks" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Setting Up CI Webhooks</h2>
+          <p>
+            CI webhooks are required for the <a href="#ci-feedback-loop" class="text-wake-teal hover:underline">feedback loop</a> to work. Without them, PermaShip cannot know whether a pipeline passed or failed after pushing code.
+          </p>
+
+          <!-- GitHub Webhook -->
+          <h3 class="text-xl font-semibold mt-8 mb-4">GitHub Webhook</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">1</span>
+              <div>
+                <strong>Copy the webhook secret</strong>
+                <p class="mt-0.5">In the Repos table, click the copy icon next to the <code>whsec_</code> secret for the target repository.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">2</span>
+              <div>
+                <strong>Open GitHub webhook settings</strong>
+                <p class="mt-0.5">Navigate to your repository on GitHub, then go to <strong>Settings &gt; Webhooks &gt; Add webhook</strong>.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">3</span>
+              <div>
+                <strong>Configure the webhook</strong>
+                <div class="overflow-x-auto mt-2">
+                  <table class="docs-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>Payload URL</strong></td><td><code>https://control.permaship.ai/v1/webhooks/github</code></td></tr>
+                      <tr><td><strong>Content type</strong></td><td><code>application/json</code></td></tr>
+                      <tr><td><strong>Secret</strong></td><td>Paste the <code>whsec_</code> value you copied</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">4</span>
+              <div>
+                <strong>Select events</strong>
+                <p class="mt-0.5">Choose <strong>Let me select individual events</strong>, uncheck <strong>Pushes</strong>, and check <strong>Check runs</strong> only.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitLab Webhook -->
+          <h3 class="text-xl font-semibold mt-10 mb-4">GitLab Webhook</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">1</span>
+              <div>
+                <strong>Copy the webhook secret</strong>
+                <p class="mt-0.5">In the Repos table, click the copy icon next to the <code>whsec_</code> secret for the target repository.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">2</span>
+              <div>
+                <strong>Open GitLab webhook settings</strong>
+                <p class="mt-0.5">Navigate to your project on GitLab, then go to <strong>Settings &gt; Webhooks &gt; Add new webhook</strong>.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">3</span>
+              <div>
+                <strong>Configure the webhook</strong>
+                <div class="overflow-x-auto mt-2">
+                  <table class="docs-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>URL</strong></td><td><code>https://control.permaship.ai/v1/webhooks/gitlab</code></td></tr>
+                      <tr><td><strong>Secret token</strong></td><td>Paste the <code>whsec_</code> value you copied</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">4</span>
+              <div>
+                <strong>Select trigger</strong>
+                <p class="mt-0.5">Under <strong>Trigger</strong>, enable <strong>Pipeline events</strong> only.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== CI FEEDBACK LOOP ====== -->
+        <section id="ci-feedback-loop" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">How the CI Feedback Loop Works</h2>
+          <p>
+            Once a webhook is configured, PermaShip can react to CI results in real time. Here is the full cycle:
+          </p>
+
+          <div class="mt-6 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">1</span>
+              <div>
+                <strong>Code is pushed</strong>
+                <p class="mt-0.5">PermaShip pushes code to a branch and creates a pull request (GitHub) or merge request (GitLab).</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">2</span>
+              <div>
+                <strong>CI runs</strong>
+                <p class="mt-0.5">Your CI pipeline runs on the branch. When it completes, the git provider sends a webhook to PermaShip.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">3</span>
+              <div>
+                <strong>Signature verified</strong>
+                <p class="mt-0.5">PermaShip verifies the webhook signature against the stored <code>whsec_</code> secret to confirm authenticity.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">4</span>
+              <div>
+                <strong>Checks pass</strong>
+                <p class="mt-0.5">If all checks pass, the ticket moves to <code>ready_for_review</code> status.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">5</span>
+              <div>
+                <strong>Checks fail</strong>
+                <p class="mt-0.5">If checks fail, a CI fix job is enqueued. The agent reads the failure logs, attempts a fix, and re-pushes the code.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">6</span>
+              <div>
+                <strong>Fixes exhausted</strong>
+                <p class="mt-0.5">If all fix attempts are exhausted, the ticket escalates to <code>waiting_for_human</code> with the failure details attached.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-callout mt-8">
+            <p>This loop is fully automatic once the webhook is in place. No manual intervention is required unless the agent exhausts its fix attempts.</p>
+          </div>
+        </section>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

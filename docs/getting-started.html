@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started — Docs — PermaShip.ai</title>
+  <meta name="description" content="Sign up, onboard, and explore the PermaShip Control dashboard.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="getting-started" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== GETTING STARTED ====== -->
+        <section id="getting-started" class="mb-16">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Getting Started</h1>
+          <p class="text-lg mb-8 max-w-2xl">
+            PermaShip is an AI-native engineering platform. <strong>PermaShip Control</strong> is your dashboard for managing tickets, integrations, approval policies, autonomous AI agents, and everything your team ships.
+          </p>
+        </section>
+
+        <!-- ====== SIGNING UP ====== -->
+        <section id="signing-up" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Signing Up</h2>
+          <p>
+            Go to <code>control.permaship.ai/signup</code> to create an account with your email and password. If your organization uses SSO (SAML), you'll be redirected to your identity provider.
+          </p>
+          <p class="mt-4">
+            After logging in you'll be prompted to select an organization. If you only belong to one, it's selected automatically. Then choose a project, or create a new one by clicking <strong>+ New Project</strong> and filling in a name, slug, and optional description.
+          </p>
+        </section>
+
+        <!-- ====== ONBOARDING CHECKLIST ====== -->
+        <section id="onboarding" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Onboarding Checklist</h2>
+          <p>New projects show a Getting Started checklist on the dashboard with three steps:</p>
+          <div class="mt-4 space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">1</span>
+              <div>
+                <strong>Connect a repository</strong>
+                <p class="mt-0.5">Link a GitHub or GitLab repo so PermaShip knows where to push code.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">2</span>
+              <div>
+                <strong>Configure git credentials</strong>
+                <p class="mt-0.5">Set a Personal Access Token so the platform can clone, branch, and create PRs.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">3</span>
+              <div>
+                <strong>Create your first ticket</strong>
+                <p class="mt-0.5">Submit a task, bug, or feature request and watch the pipeline execute it.</p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4">The checklist disappears once all steps are complete, or you can dismiss it manually.</p>
+        </section>
+
+        <!-- ====== DASHBOARD OVERVIEW ====== -->
+        <section id="dashboard" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Dashboard Overview</h2>
+          <p>The project dashboard provides a real-time summary of activity. It refreshes automatically every 15 seconds.</p>
+
+          <div class="mt-6 mb-8">
+            <img src="images/dashboard-overview.png" alt="PermaShip Control dashboard with stats, trend charts, and active work" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+          </div>
+
+          <!-- Stats & Trends -->
+          <h3 id="stats" class="text-xl font-semibold mt-8 mb-4">Stats &amp; Trends</h3>
+          <p>The top of the dashboard shows key metrics:</p>
+
+          <div class="overflow-x-auto mt-4">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Total Tickets</strong></td><td>All-time ticket count</td></tr>
+                <tr><td><strong>Active</strong></td><td>Tickets currently in progress</td></tr>
+                <tr><td><strong>Completed</strong></td><td>Successfully resolved tickets</td></tr>
+                <tr><td><strong>Failed</strong></td><td>Tickets that failed during execution</td></tr>
+                <tr><td><strong>Running Jobs</strong></td><td>Currently executing jobs</td></tr>
+                <tr><td><strong>Queued Jobs</strong></td><td>Jobs waiting to start</td></tr>
+                <tr><td><strong>Scheduled Tasks</strong></td><td>Active scheduled task count</td></tr>
+                <tr><td><strong>Human Requests</strong></td><td>Pending questions or approvals needing attention</td></tr>
+                <tr><td><strong>Success Rate (30d)</strong></td><td>Completed vs failed over the last 30 days</td></tr>
+                <tr><td><strong>Avg Resolution Time</strong></td><td>Average time from ticket creation to completion</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-6 mb-8">
+            <img src="images/dashboard-stats.png" alt="Dashboard stats cards showing Total Tickets, Active, Completed, Failed, Running Jobs, and more" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+          </div>
+
+          <p class="mt-6">Below the stats, line charts show ticket and job trends. Toggle between <strong>7-day</strong> and <strong>30-day</strong> views:</p>
+          <ul class="mt-3 space-y-2">
+            <li><strong>Tickets chart</strong> &mdash; Created vs Completed over time</li>
+            <li><strong>Jobs chart</strong> &mdash; Succeeded vs Failed over time</li>
+          </ul>
+
+          <p class="mt-6">A <strong>Plan &amp; Usage</strong> card shows your organization's current consumption against limits (tickets, tokens, seats, repos). If any tickets are waiting for human input, a <strong>Pending Human Requests</strong> section shows up to 5 items you can click through to respond to.</p>
+
+          <!-- AI Assistant -->
+          <h3 id="ai-assistant" class="text-xl font-semibold mt-10 mb-4">AI Assistant</h3>
+          <p>The dashboard includes an <strong>AI Assistant</strong> sidebar. This is a specialized Gemini instance that has context on your active tickets, project configurations, and the PermaShip documentation.</p>
+          <p class="mt-4">You can ask it things like:</p>
+          <ul class="space-y-2 mt-3">
+            <li><em>"Why did the implementation of ticket #123 fail?"</em></li>
+            <li><em>"How do I configure an approval policy?"</em></li>
+            <li><em>"What repositories are connected?"</em></li>
+          </ul>
+          <p class="mt-4">The assistant can help you troubleshoot failed jobs, understand configuration options, and navigate the platform without leaving the dashboard.</p>
+        </section>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

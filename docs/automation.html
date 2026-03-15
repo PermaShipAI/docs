@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automation — Docs — PermaShip.ai</title>
+  <meta name="description" content="Configure scheduled tasks, custom pipelines, and step configurations.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="automation" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== AUTOMATION ====== -->
+        <section class="mb-16">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Automation</h1>
+          <p class="text-lg mb-8 max-w-2xl">
+            Schedule recurring work, define custom execution pipelines, and fine-tune how each step behaves.
+          </p>
+        </section>
+
+        <!-- ====== SCHEDULED TASKS ====== -->
+        <section id="scheduled-tasks" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Scheduled Tasks</h2>
+          <p>
+            Scheduled tasks let you create tickets on a recurring cron schedule. This is useful for routine maintenance, periodic audits, dependency updates, or any work that repeats on a cadence. Click <strong>New Task</strong> to create one.
+          </p>
+
+          <div class="overflow-x-auto mt-6">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Task name</strong></td><td>Identifier for the schedule</td></tr>
+                <tr><td><strong>Kind</strong></td><td>Ticket kind (task, feature, bug, etc.)</td></tr>
+                <tr><td><strong>Title &amp; Description</strong></td><td>Content for the created tickets</td></tr>
+                <tr><td><strong>Cron expression</strong></td><td>Standard cron syntax, validated live with a next-run preview</td></tr>
+                <tr><td><strong>Timezone</strong></td><td>Timezone the schedule runs in</td></tr>
+                <tr><td><strong>Idle only</strong></td><td>Only runs when no other jobs are active</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-6 mb-8">
+            <img src="images/scheduled-tasks.png" alt="Scheduled tasks with cron expressions, health status, and next run countdown" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+          </div>
+
+          <h3 class="text-xl font-semibold mt-8 mb-4">Task Cards</h3>
+          <p>Each scheduled task appears as a card showing:</p>
+          <ul class="mt-3 space-y-2">
+            <li><strong>Name</strong> and <strong>enabled/disabled</strong> status</li>
+            <li><strong>Health</strong> &mdash; <code>Healthy</code> or <code>Overdue</code></li>
+            <li><strong>Cron expression</strong> and <strong>next run</strong> countdown</li>
+          </ul>
+
+          <p class="mt-6">Available actions on each task card:</p>
+          <ul class="mt-3 space-y-2">
+            <li><strong>Run Now</strong> &mdash; Trigger the task immediately, outside the schedule.</li>
+            <li><strong>Enable / Disable</strong> &mdash; Toggle whether the schedule is active.</li>
+            <li><strong>Edit</strong> &mdash; Modify any field in the task configuration.</li>
+            <li><strong>Delete</strong> &mdash; Permanently remove the scheduled task.</li>
+          </ul>
+        </section>
+
+        <!-- ====== PIPELINES ====== -->
+        <section id="pipelines" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Pipelines</h2>
+          <p>
+            Pipelines define the sequence of steps a ticket goes through during execution. The default pipeline is <code>plan</code> &rarr; <code>conductor</code> &rarr; <code>push</code>, but you can create custom pipelines tailored to different workflows.
+          </p>
+
+          <div class="mt-6 mb-8">
+            <img src="images/pipelines.png" alt="Custom pipeline editor with step types, conditions, and ordering" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+          </div>
+
+          <p class="mt-4">
+            Click <strong>New Pipeline</strong> to create one. Give it a name, configure the steps, and optionally set it as the default pipeline for the project.
+          </p>
+
+          <h3 class="text-xl font-semibold mt-8 mb-4">Step Configuration</h3>
+          <p>Each step in a pipeline has the following options:</p>
+
+          <div class="overflow-x-auto mt-4">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Step type</strong></td><td>The action to perform: <code>plan</code>, <code>conductor</code>, <code>push</code>, <code>implement</code>, <code>local_checks</code>, <code>write_tests</code>, <code>ci_fix</code>, <code>review_code</code>, <code>refactor</code>, <code>monitor</code></td></tr>
+                <tr><td><strong>Model</strong> (optional)</td><td>Override the AI model used for this step</td></tr>
+                <tr><td><strong>Fresh session</strong></td><td>Start a new session instead of resuming previous context</td></tr>
+                <tr><td><strong>Conditions</strong></td><td>Only run this step when conditions are met: <code>has_tests</code>, <code>min_files_changed</code>, <code>has_label</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-6">
+            Use the <strong>arrow buttons</strong> to reorder steps within a pipeline. Add conditions to a step with the <strong>+if</strong> button. Each step card can be edited or deleted individually.
+          </p>
+        </section>
+
+        <!-- ====== STEP CONFIGS (SUBAGENTS) ====== -->
+        <section id="subagents" class="mb-16">
+          <h2 class="text-2xl font-bold mb-4">Step Configs (Subagents)</h2>
+          <p>
+            Step configs let you control how each pipeline step behaves at a granular level. The overview shows all step types alongside their 30-day statistics: <strong>total runs</strong>, <strong>success rate</strong>, and <strong>average duration</strong>.
+          </p>
+
+          <p class="mt-4">Click any step to expand its configuration panel:</p>
+          <ul class="mt-3 space-y-2">
+            <li><strong>Prompt template</strong> &mdash; The system prompt sent to the AI for this step.</li>
+            <li><strong>Max turns</strong> &mdash; Maximum number of tool-use turns the agent can take.</li>
+            <li><strong>Allowed tools</strong> &mdash; Which tools the agent has access to during this step.</li>
+          </ul>
+
+          <h3 class="text-xl font-semibold mt-8 mb-4">Editing a Step Config</h3>
+          <p>When editing a step config, you can modify:</p>
+
+          <div class="overflow-x-auto mt-4">
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Prompt</strong></td><td>Custom prompt template for the step</td></tr>
+                <tr><td><strong>Max Turns</strong></td><td>Maximum number of agent turns before the step stops</td></tr>
+                <tr><td><strong>Allowed Tools</strong></td><td>Comma-separated list of tools the agent can use</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-6">Additional actions:</p>
+          <ul class="mt-3 space-y-2">
+            <li><strong>Disable</strong> &mdash; Skip this step entirely when it appears in a pipeline.</li>
+            <li><strong>Remove Override</strong> &mdash; Revert to the system default configuration for this step type.</li>
+          </ul>
+        </section>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — PermaShip.ai</title>
+  <meta name="description" content="PermaShip documentation hub. Guides for getting started, integrations, AI agents, API reference, and more.">
+  <meta property="og:title" content="Documentation — PermaShip.ai">
+  <meta property="og:description" content="PermaShip documentation hub.">
+  <meta property="og:image" content="../images/brand/socials/social-opengraph.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Documentation — PermaShip.ai">
+  <meta name="twitter:image" content="../images/brand/socials/social-opengraph.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" class="bg-harbor-navy text-dock-white font-sans antialiased">
+
+  <div id="nav-placeholder"></div>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6" data-animate>
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Documentation</h1>
+      <p class="text-fog-gray text-lg max-w-2xl mx-auto">
+        PermaShip is an AI-native engineering platform that turns requests into verified, test-backed pull requests. Connect your repos, describe the work, and PermaShip handles planning, implementation, testing, and CI &mdash; with human approval gates at every step.
+      </p>
+    </div>
+  </section>
+
+  <!-- Nexus & Agents intro -->
+  <section class="pb-12 px-6" data-animate>
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-steel-gray rounded-lg p-8 border border-fog-gray/10">
+        <div class="lg:grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl font-bold mb-4">Your AI engineering, security, QA, and product teams</h2>
+            <p class="text-fog-gray leading-relaxed mb-4">
+              PermaShip includes 10 specialized AI personas called <strong class="text-dock-white">The Agents</strong> &mdash; led by <strong class="text-dock-white">Nexus</strong>, the governance coordinator. They provide 24/7 oversight across your codebase:
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">CISO</strong> &mdash; Security</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">SRE</strong> &mdash; Reliability</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">QA Manager</strong> &mdash; Quality</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">Product Manager</strong> &mdash; Roadmap</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">UX Designer</strong> &mdash; Experience</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">Release Eng</strong> &mdash; CI/CD</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">FinOps</strong> &mdash; Cost</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">AgentOps</strong> &mdash; AI Ops</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">Voice of Customer</strong> &mdash; Feedback</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-wake-teal"></span>
+                <span class="text-sm text-fog-gray"><strong class="text-dock-white">Nexus</strong> &mdash; Governance</span>
+              </div>
+            </div>
+            <p class="text-fog-gray text-sm mt-4">
+              When idle, they scan your codebase for bugs, vulnerabilities, and missing tests &mdash; then propose fixes through the same governed workflow. <a href="agents.html" class="text-wake-teal hover:underline">Learn more &rarr;</a>
+            </p>
+          </div>
+          <div class="mt-6 lg:mt-0">
+            <img src="images/dashboard-overview.png" alt="PermaShip Control dashboard showing stats, active work, and ticket trends" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card Grid -->
+  <section class="pb-16 px-6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-animate-stagger>
+
+      <!-- Getting Started -->
+      <a href="getting-started.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M10 2v16M2 10h16" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Getting Started</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Sign up, onboard, and explore the dashboard.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Signing Up</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Onboarding Checklist</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">AI Assistant</span></li>
+        </ul>
+      </a>
+
+      <!-- Tickets & Approvals -->
+      <a href="tickets.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h12v12H4z" stroke-linejoin="round"/>
+            <path d="M7 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Tickets &amp; Approvals</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Create tickets, track progress, and manage approvals.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Creating a Ticket</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Ticket Detail</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Approval Policies</span></li>
+        </ul>
+      </a>
+
+      <!-- Integrations -->
+      <a href="integrations.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 10h8M10 6v8" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="7"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Integrations</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Connect Slack, Discord, GitHub, GitLab, and tools.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Connect Slack</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Connect Discord</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Connect GitHub</span></li>
+        </ul>
+      </a>
+
+      <!-- Repositories -->
+      <a href="repositories.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4l4 4-4 4M10 16h6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Repositories</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Manage repos, CI webhooks, and the feedback loop.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Managing Repos</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">GitHub Webhooks</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">CI Feedback Loop</span></li>
+        </ul>
+      </a>
+
+      <!-- Automation -->
+      <a href="automation.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round"/>
+            <circle cx="16" cy="5" r="1.5" fill="currentColor"/>
+            <circle cx="4" cy="10" r="1.5" fill="currentColor"/>
+            <circle cx="12" cy="15" r="1.5" fill="currentColor"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Automation</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Scheduled tasks, pipelines, and step configurations.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Scheduled Tasks</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Pipelines</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Step Configs</span></li>
+        </ul>
+      </a>
+
+      <!-- Nexus & Agents -->
+      <a href="agents.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10" cy="6" r="3"/>
+            <path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Nexus &amp; Agents</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Autonomous AI personas for 24/7 oversight.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Agent Personas</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Strategy Sessions</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Autonomous Mode</span></li>
+        </ul>
+      </a>
+
+      <!-- API Reference -->
+      <a href="api.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M7 5l-4 5 4 5M13 5l4 5-4 5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">API Reference</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Programmatic access to the PermaShip engine.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Authentication</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Create a Ticket</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Outbound Webhooks</span></li>
+        </ul>
+      </a>
+
+      <!-- Settings -->
+      <a href="settings.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10" cy="10" r="3"/>
+            <path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.2 4.2l2.1 2.1M13.7 13.7l2.1 2.1M4.2 15.8l2.1-2.1M13.7 6.3l2.1-2.1" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Settings</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Knowledge base, project rules, members, and billing.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Knowledge Base</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Project Rules</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Members &amp; Roles</span></li>
+        </ul>
+      </a>
+
+      <!-- Persona Guides -->
+      <a href="personas.html" class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 hover:border-wake-teal/30 transition-colors block">
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-wake-teal flex-shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <circle cx="7" cy="7" r="3"/>
+            <circle cx="13" cy="7" r="3"/>
+            <path d="M3 17c0-2.2 1.8-4 4-4s4 1.8 4 4M9 17c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-bold text-dock-white">Persona Guides</h3>
+        </div>
+        <p class="text-fog-gray text-sm mb-4">Role-based guides for your team.</p>
+        <ul class="space-y-1">
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Vibe Coder</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">Product Manager</span></li>
+          <li><span class="text-xs text-fog-gray hover:text-wake-teal transition-colors">SRE &amp; Ops</span></li>
+        </ul>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Popular Topics -->
+  <section class="pb-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-sm font-semibold text-fog-gray uppercase tracking-wider mb-4">Popular topics</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="integrations.html#connect-slack" class="inline-block px-4 py-1.5 text-sm text-fog-gray bg-steel-gray rounded-full border border-fog-gray/10 hover:border-wake-teal/30 hover:text-wake-teal transition-colors">Connect Slack</a>
+        <a href="api.html" class="inline-block px-4 py-1.5 text-sm text-fog-gray bg-steel-gray rounded-full border border-fog-gray/10 hover:border-wake-teal/30 hover:text-wake-teal transition-colors">API Reference</a>
+        <a href="repositories.html#ci-feedback-loop" class="inline-block px-4 py-1.5 text-sm text-fog-gray bg-steel-gray rounded-full border border-fog-gray/10 hover:border-wake-teal/30 hover:text-wake-teal transition-colors">CI Feedback Loop</a>
+        <a href="agents.html#autonomous-mode" class="inline-block px-4 py-1.5 text-sm text-fog-gray bg-steel-gray rounded-full border border-fog-gray/10 hover:border-wake-teal/30 hover:text-wake-teal transition-colors">Autonomous Mode</a>
+        <a href="tickets.html#approval-policies" class="inline-block px-4 py-1.5 text-sm text-fog-gray bg-steel-gray rounded-full border border-fog-gray/10 hover:border-wake-teal/30 hover:text-wake-teal transition-colors">Approval Policies</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

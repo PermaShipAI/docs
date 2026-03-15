@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — Docs — PermaShip.ai</title>
+  <meta name="description" content="Programmatic access to the PermaShip engine via REST API.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="api" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== API Reference ====== -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">API Reference</h1>
+        <p class="text-lg mb-8 max-w-2xl">
+          PermaShip provides a REST API for teams that want to automate their AI-driven engineering workflows programmatically.
+        </p>
+
+        <!-- Authentication -->
+        <h2 id="authentication" class="text-2xl font-bold mt-12 mb-4">Authentication</h2>
+        <p>All requests require an <code>Authorization</code> header:</p>
+        <pre class="mt-4"><code>Authorization: ApiKey cc_&lt;your-raw-key&gt;</code></pre>
+        <p class="mt-4">
+          API keys are scoped to projects or organizations. Create and manage them under
+          <a href="settings.html#api-keys" class="text-wake-teal hover:underline">Settings &rarr; API Keys</a>.
+        </p>
+
+        <!-- Base URL -->
+        <h2 id="base-url" class="text-2xl font-bold mt-12 mb-4">Base URL</h2>
+        <pre><code>https://control.permaship.ai/api</code></pre>
+
+        <!-- Create a Ticket -->
+        <h2 id="api-create-ticket" class="text-2xl font-bold mt-12 mb-4">Create a Ticket</h2>
+        <p>
+          <strong>Endpoint:</strong> <code>POST /orgs/:orgId/projects/:projectId/tickets</code>
+        </p>
+        <p class="mt-4">Request body example:</p>
+        <pre class="mt-4"><code>{
+  "kind": "feature",
+  "title": "Add password complexity validation",
+  "description": "Implement a validation rule that requires passwords to be at least 12 characters with one special character.",
+  "repoKey": "default",
+  "priority": 2,
+  "labels": ["security", "auth"]
+}</code></pre>
+        <p class="mt-4">
+          PermaShip immediately begins triaging the ticket. Watch progress on the
+          <a href="tickets.html#ticket-detail" class="text-wake-teal hover:underline">Ticket Detail</a> page.
+        </p>
+
+        <!-- Get Ticket Status -->
+        <h2 id="get-ticket-status" class="text-2xl font-bold mt-12 mb-4">Get Ticket Status</h2>
+        <p>
+          <strong>Endpoint:</strong> <code>GET /orgs/:orgId/projects/:projectId/tickets/:ticketId</code>
+        </p>
+        <p class="mt-4">
+          Poll this endpoint for status updates or integrate it into your CI/CD pipelines to gate deployments on ticket resolution.
+        </p>
+
+        <!-- Outbound Webhooks -->
+        <h2 id="outbound-webhooks" class="text-2xl font-bold mt-12 mb-4">Outbound Webhooks</h2>
+        <p>Instead of polling, push updates to your services:</p>
+        <div class="mt-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="docs-step-num">1</span>
+            <div>
+              <p>Navigate to <a href="settings.html" class="text-wake-teal hover:underline">Settings</a> &rarr; <strong>Webhooks</strong>.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="docs-step-num">2</span>
+            <div>
+              <p>Provide an endpoint URL and select the events you want to receive (e.g., <code>ticket.failed</code>, <code>ready_for_review</code>).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="docs-step-num">3</span>
+            <div>
+              <p>Use the provided secret to verify the <code>X-Webhook-Signature</code> header on incoming requests.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-callout mt-8">
+          <p>
+            <strong>For AI agents:</strong> If you are an AI agent (like Claude Code or a custom MCP server), you can use these endpoints to delegate heavy lifting &mdash; complex refactors, multi-file bug fixes &mdash; to the PermaShip engine. See the <a href="personas.html#persona-vibe-coder" class="text-wake-teal hover:underline">Vibe Coder</a> persona guide for specific prompts.
+          </p>
+        </div>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus &amp; Agents — Docs — PermaShip.ai</title>
+  <meta name="description" content="Autonomous AI agent personas that provide 24/7 security, reliability, and quality oversight.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="agents" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== Nexus & The Autonomous Agents ====== -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">Nexus &amp; The Autonomous Agents</h1>
+        <p class="text-lg mb-8 max-w-2xl">
+          Beyond the core orchestrator, PermaShip features specialized AI personas known as <strong>The Agents</strong>. They live in your communication channels and provide 24/7 oversight across security, reliability, and quality.
+        </p>
+
+        <!-- Agent Personas -->
+        <h2 id="agent-personas" class="text-2xl font-bold mt-12 mb-4">Agent Personas</h2>
+        <p>Each agent occupies a distinct role and brings a unique perspective to your engineering workflow. Together they form a complete virtual team.</p>
+        <div class="overflow-x-auto mt-4">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Persona</th>
+                <th>Role</th>
+                <th>Primary Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CISO</strong></td>
+                <td>Security</td>
+                <td>Ensures the platform is secure-by-default through threat modeling, risk reduction, and security gates for sensitive changes</td>
+              </tr>
+              <tr>
+                <td><strong>SRE</strong></td>
+                <td>Reliability</td>
+                <td>Keeps the platform available and fast by translating production signals into SLOs, alerts, runbooks, and resilience improvements</td>
+              </tr>
+              <tr>
+                <td><strong>QA Manager</strong></td>
+                <td>Quality</td>
+                <td>Prevents escaped defects, strengthens test strategy and automation, and ensures releases ship with evidence-backed confidence</td>
+              </tr>
+              <tr>
+                <td><strong>Product Manager</strong></td>
+                <td>Product</td>
+                <td>Turns operational reality (tickets, failures, usage) into a clear roadmap with testable acceptance criteria and measurable outcomes</td>
+              </tr>
+              <tr>
+                <td><strong>UX Designer</strong></td>
+                <td>Experience</td>
+                <td>Makes the platform easy to understand and hard to misuse through clear flows, information architecture, microcopy, and accessibility</td>
+              </tr>
+              <tr>
+                <td><strong>Release Engineering</strong></td>
+                <td>CI/CD</td>
+                <td>Makes the push &rarr; CI &rarr; fix &rarr; review loop fast and reliable by hardening webhooks, improving CI signal quality, and reducing failure friction</td>
+              </tr>
+              <tr>
+                <td><strong>FinOps</strong></td>
+                <td>Cost</td>
+                <td>Reduces cost per successful ticket by detecting runaway spend and recommending right-sized models, retries, and runner configurations</td>
+              </tr>
+              <tr>
+                <td><strong>AgentOps</strong></td>
+                <td>AI Operations</td>
+                <td>Optimizes pipelines, step configs, prompts, model choices, and tool permissions to maximize success rate and minimize time/cost</td>
+              </tr>
+              <tr>
+                <td><strong>Voice of Customer</strong></td>
+                <td>Feedback</td>
+                <td>Turns real user friction into prioritized fixes, better documentation, clearer UX copy, and more effective default workflows</td>
+              </tr>
+              <tr>
+                <td><strong>Nexus</strong></td>
+                <td>Governance</td>
+                <td>Evaluates proposals from all agents, reconciles with organizational goals, and decides whether to create, refine, or reject tickets</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Strategy Sessions -->
+        <h2 id="strategy-sessions" class="text-2xl font-bold mt-12 mb-4">Strategy Sessions</h2>
+        <p>When a complex goal is identified, Nexus triggers a <strong>Strategy Session</strong> with multiple agents:</p>
+        <div class="mt-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="docs-step-num">1</span>
+            <div>
+              <p>Multiple agents (e.g., CISO and QA Manager) enter a private "war room" to debate approaches.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="docs-step-num">2</span>
+            <div>
+              <p>They synthesize a unified <strong>Execution Plan</strong> consisting of one or more PermaShip tickets.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="docs-step-num">3</span>
+            <div>
+              <p>The plan is posted for your review. You can steer it with natural language feedback.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-6">You can interact with agents like teammates. For example:</p>
+        <blockquote class="bg-steel-gray rounded-lg p-4 border border-fog-gray/10 mt-4 italic">
+          "Hey CISO, I like the plan but let's avoid changing the database schema right now. Can we find a way to do this at the application layer?"
+        </blockquote>
+        <p class="mt-4">The agent acknowledges feedback and regenerates the plan.</p>
+
+        <!-- Idle Discovery -->
+        <h2 id="idle-discovery" class="text-2xl font-bold mt-12 mb-4">Idle Discovery</h2>
+        <p>
+          When the team is away or the system is idle, agents perform <strong>Deep Sweeps</strong> of your codebase and infrastructure. They:
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li>Identify technical debt and missing tests</li>
+          <li>Flag vulnerable dependencies</li>
+          <li>Detect unoptimized queries and performance bottlenecks</li>
+        </ul>
+        <p class="mt-4">
+          Findings are proposed as <strong>Ticket Suggestions</strong> in your dashboard or chat channel, ready for you to approve or dismiss.
+        </p>
+
+        <!-- Autonomous Mode -->
+        <h2 id="autonomous-mode" class="text-2xl font-bold mt-12 mb-4">Autonomous Mode</h2>
+        <p>
+          By default, agent-created tickets require human approval before execution. To let agents act independently, enable autonomous mode:
+        </p>
+        <pre class="mt-4"><code>!autonomous on</code></pre>
+        <p class="mt-4">
+          When enabled, tickets that reach <strong>Nexus consensus</strong> proceed directly to implementation without a human button click. This is ideal for:
+        </p>
+        <ul class="mt-4 space-y-2">
+          <li>24/7 self-healing workflows</li>
+          <li>Automated tech debt reduction</li>
+          <li>Continuous security patching</li>
+        </ul>
+
+        <div class="docs-callout mt-8">
+          <p>
+            Agents turn your CI/CD pipeline into a <strong>Continuous Improvement Pipeline</strong>. They don't just wait for you to find bugs &mdash; they proactively seek out ways to make your software more secure, reliable, and user-friendly.
+          </p>
+        </div>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

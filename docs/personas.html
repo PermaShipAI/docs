@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona Guides — Docs — PermaShip.ai</title>
+  <meta name="description" content="Role-based guides for getting the most out of PermaShip.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="personas" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== Persona Guides ====== -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">Persona Guides</h1>
+        <p class="text-lg mb-8 max-w-2xl">
+          PermaShip fits into many workflows. These guides show how to get the most out of the platform based on your role.
+        </p>
+
+        <!-- Vibe Coder -->
+        <div class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 mt-10">
+          <h2 id="persona-vibe-coder" class="text-2xl font-bold mb-4">Vibe Coder (Claude Code User)</h2>
+          <p>
+            Use Claude Code to architect and prototype locally, then delegate the heavy lifting to PermaShip for implementation, testing, and deployment.
+          </p>
+
+          <p class="mt-6"><strong>Workflow</strong></p>
+          <div class="mt-3 space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">1</span>
+              <div>
+                <p><strong>Architect locally</strong> &mdash; design the solution with Claude Code in your terminal.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">2</span>
+              <div>
+                <p><strong>Delegate via API ticket</strong> &mdash; send the implementation task to PermaShip through the API.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">3</span>
+              <div>
+                <p><strong>Review PR when done</strong> &mdash; PermaShip opens a pull request once the work is complete.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6"><strong>Setup</strong></p>
+          <pre class="mt-3"><code>export PERMASHIP_API_KEY="cc_..."</code></pre>
+          <p class="mt-4">Then tell Claude Code:</p>
+          <blockquote class="bg-harbor-navy/50 rounded-lg p-4 border border-fog-gray/10 mt-3 italic">
+            "You have access to the PermaShip API at https://control.permaship.ai/api. My Org ID is [UUID] and Project ID is [UUID]. Use my PERMASHIP_API_KEY to create tickets when I ask."
+          </blockquote>
+
+          <p class="mt-6"><strong>Why it works:</strong> parallelism across repos, isolated verification environments, and full context preservation between sessions.</p>
+        </div>
+
+        <!-- Product Manager -->
+        <div class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 mt-8">
+          <h2 id="persona-pm" class="text-2xl font-bold mb-4">Product Manager</h2>
+          <p>
+            Use PermaShip as an autonomous engineering department. Go from idea to pull request without writing code.
+          </p>
+
+          <p class="mt-6"><strong>Workflow</strong></p>
+          <div class="mt-3 space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">1</span>
+              <div>
+                <p><strong>High-level intent</strong> &mdash; describe what you want in the chat or ticket form.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">2</span>
+              <div>
+                <p><strong>Strategy Session</strong> &mdash; UX, QA, and CISO agents collaborate to plan the implementation.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">3</span>
+              <div>
+                <p><strong>Steer &amp; approve</strong> &mdash; review the plan, provide feedback, and approve when ready.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="docs-step-num">4</span>
+              <div>
+                <p><strong>Review results</strong> &mdash; visual diffs, acceptance checklists, and PR links delivered to you.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6"><strong>Tips:</strong></p>
+          <ul class="mt-2 space-y-2">
+            <li>Use <strong>Preview Triage</strong> to get a complexity estimate before committing</li>
+            <li>Enable <code>!autonomous on</code> for small, low-risk changes</li>
+            <li>Upload detailed specs to the <a href="settings.html#knowledge-base" class="text-wake-teal hover:underline">Knowledge Base</a> for richer context</li>
+          </ul>
+        </div>
+
+        <!-- SRE & Ops Engineer -->
+        <div class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 mt-8">
+          <h2 id="persona-sre" class="text-2xl font-bold mb-4">SRE &amp; Ops Engineer</h2>
+          <p>
+            The SRE Agent monitors your infrastructure (ECS, RDS, ALB) and logs, correlating signals to surface actionable insights.
+          </p>
+
+          <p class="mt-6"><strong>Deep Investigation</strong></p>
+          <p class="mt-2">
+            The SRE agent can correlate logs and metrics, inspect source code, and analyze traffic patterns to identify root causes.
+          </p>
+          <blockquote class="bg-harbor-navy/50 rounded-lg p-4 border border-fog-gray/10 mt-4 italic">
+            /investigate "The checkout service is returning 500s. Check the logs for 'ECONNREFUSED' and see if the Redis connection string is correct in the task definition."
+          </blockquote>
+
+          <p class="mt-6"><strong>Capabilities:</strong></p>
+          <ul class="mt-2 space-y-2">
+            <li><strong>Infrastructure self-healing</strong> &mdash; detect and remediate common failures automatically</li>
+            <li><strong>Automated patching</strong> &mdash; apply security and dependency patches across services</li>
+            <li><strong>Drift detection</strong> &mdash; identify configuration drift between environments</li>
+          </ul>
+        </div>
+
+        <!-- Security Auditor (CISO) -->
+        <div class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 mt-8">
+          <h2 id="persona-security" class="text-2xl font-bold mb-4">Security Auditor (CISO)</h2>
+          <p>
+            The CISO Agent provides <strong>continuous security</strong>, not just periodic checkpoints.
+          </p>
+
+          <p class="mt-6"><strong>Continuous Hardening</strong></p>
+          <p class="mt-2">
+            Scans for hardcoded secrets, insecure patterns (SQL injection, CSRF), and vulnerable dependencies. When issues are found, it proposes fix tickets automatically.
+          </p>
+
+          <p class="mt-6"><strong>Security Blocks</strong></p>
+          <p class="mt-2">
+            Monitors active tickets and blocks high-risk plans &mdash; for example, a public endpoint without authentication. The agent explains the risk, suggests alternatives, and requires a human override to proceed.
+          </p>
+
+          <p class="mt-6"><strong>Targeted Audits</strong></p>
+          <blockquote class="bg-harbor-navy/50 rounded-lg p-4 border border-fog-gray/10 mt-3 italic">
+            /investigate "Review the src/auth directory for any improper use of JWT signing keys..."
+          </blockquote>
+        </div>
+
+        <!-- Enterprise Architect -->
+        <div class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 mt-8">
+          <h2 id="persona-architect" class="text-2xl font-bold mb-4">Enterprise Architect</h2>
+          <p>
+            Governance tools for multi-team, multi-repo organizations.
+          </p>
+
+          <p class="mt-6"><strong>Capabilities:</strong></p>
+          <ul class="mt-2 space-y-2">
+            <li><a href="settings.html#project-rules" class="text-wake-teal hover:underline">Project Rules</a> &mdash; enforce coding standards and conventions across all teams</li>
+            <li><a href="tickets.html#approval-policies" class="text-wake-teal hover:underline">Approval Policies</a> &mdash; require human sign-off for sensitive changes</li>
+            <li><a href="settings.html#knowledge-base" class="text-wake-teal hover:underline">Knowledge Base</a> &mdash; centralize architecture decisions and API references</li>
+            <li><a href="settings.html#audit-log" class="text-wake-teal hover:underline">Audit Logs</a> &mdash; full traceability of who changed what, when</li>
+            <li><strong>Centralized secrets</strong> &mdash; encrypted vault with secrets injected at runtime without logging</li>
+          </ul>
+        </div>
+
+        <!-- Open Source Maintainer -->
+        <div class="bg-steel-gray rounded-lg p-6 border border-fog-gray/10 mt-8">
+          <h2 id="persona-oss" class="text-2xl font-bold mb-4">Open Source Maintainer</h2>
+          <p>
+            A 24/7 triager and automated contributor for your open source projects.
+          </p>
+
+          <p class="mt-6"><strong>QA-first bug triage</strong></p>
+          <p class="mt-2">
+            Analyzes incoming bug reports, writes reproduction tests, confirms bugs, and labels issues &mdash; all before a human needs to look at them.
+          </p>
+
+          <p class="mt-6"><strong>"Good First Issue" drafts</strong></p>
+          <p class="mt-2">
+            Automatically generates draft fix PRs for issues labeled "good first issue", lowering the barrier for new contributors.
+          </p>
+
+          <p class="mt-6"><strong>Idle discovery</strong></p>
+          <p class="mt-2">
+            Scans for technical debt, outdated dependencies, and missing documentation during quiet periods.
+          </p>
+
+          <p class="mt-6"><strong>Public visibility</strong></p>
+          <p class="mt-2">
+            Use <code>!public #channel</code> to give your community a transparent view into what PermaShip is working on.
+          </p>
+        </div>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

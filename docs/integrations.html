@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrations — Docs — PermaShip.ai</title>
+  <meta name="description" content="Connect Slack, Discord, GitHub, GitLab, and external tools to PermaShip.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="integrations" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== Integrations ====== -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">Integrations</h1>
+        <p>
+          Connect your chat platforms, git providers, and external tools so PermaShip can receive work,
+          post updates, and ship code on your behalf.
+        </p>
+
+        <div class="mt-6 mb-8">
+          <img src="images/integrations.png" alt="Integrations page showing connected platforms with Slack, Discord, GitHub, and GitLab" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <!-- ==================== Slack ==================== -->
+        <h2 id="connect-slack" class="text-2xl font-bold mt-12 mb-4">Connect Slack</h2>
+
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">1</span>
+          <span><strong>Authorize</strong> &mdash; Navigate to <strong>Integrations &gt; Connect Slack</strong>, complete the OAuth flow, and click <strong>Allow</strong> to grant PermaShip access to your workspace.</span>
+        </p>
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">2</span>
+          <span><strong>Configure channels</strong> &mdash; Invite the PermaShip bot to the channels you want it in, then assign a role to each channel with <code>/permaship channel &lt;role&gt;</code>.</span>
+        </p>
+
+        <table class="docs-table mt-4">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>bugs</strong></td>
+              <td>Receive messages about bug-related tickets and CI failures</td>
+            </tr>
+            <tr>
+              <td><strong>features</strong></td>
+              <td>Receive messages about feature requests and enhancements</td>
+            </tr>
+            <tr>
+              <td><strong>all</strong></td>
+              <td>Receive all ticket activity regardless of kind</td>
+            </tr>
+            <tr>
+              <td><strong>announcements</strong></td>
+              <td>High-level summaries only (merged PRs, deploys)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="mt-4">Example commands:</p>
+<pre><code>/permaship channel bugs
+/permaship channel features
+/permaship channel all</code></pre>
+
+        <h3 id="slack-creating-tickets" class="text-xl font-semibold mt-8 mb-3">Creating Tickets from Slack</h3>
+        <p>
+          Messages posted in an intake channel are <strong>automatically</strong> converted into tickets. The first
+          100 characters become the title and the full message becomes the description.
+        </p>
+        <p class="mt-3">
+          You can also create a ticket explicitly with <code>/permaship create</code>, which opens a modal where
+          you can set kind, priority, and other fields.
+        </p>
+
+        <h3 id="slack-live-updates" class="text-xl font-semibold mt-8 mb-3">Live Updates &amp; Threads</h3>
+        <p>
+          PermaShip posts pipeline progress as <strong>threaded replies</strong> on the original message. Any reply
+          you post in the thread is forwarded to the running pipeline as human feedback.
+        </p>
+
+        <h3 id="slack-interactive-approvals" class="text-xl font-semibold mt-8 mb-3">Interactive Approvals</h3>
+        <p>
+          When a ticket needs human approval, PermaShip posts an interactive message with
+          <strong>Approve &amp; Push</strong> and <strong>Reject &amp; Feedback</strong> buttons. You can approve
+          directly from Slack without opening the dashboard.
+        </p>
+
+        <h3 id="slack-commands" class="text-xl font-semibold mt-8 mb-3">All Commands</h3>
+<pre><code>/permaship link        # Link the current channel to a project
+/permaship create      # Open the ticket creation modal
+/permaship channel     # Assign a role to this channel
+/permaship status      # Show connection & channel status
+/permaship disconnect  # Remove the Slack integration</code></pre>
+
+        <div class="docs-callout">
+          <p><strong>Tip:</strong> Use a public <code>#channel</code> for announcements so non-technical stakeholders can follow progress without needing dashboard access.</p>
+        </div>
+
+        <h3 id="slack-manual-setup" class="text-xl font-semibold mt-8 mb-3">Manual Setup</h3>
+        <p>
+          For self-hosted deployments, you can skip the OAuth flow and connect directly with an API key:
+        </p>
+<pre><code>/permaship setup &lt;api_key&gt;</code></pre>
+        <p class="mt-2">
+          Generate an API key under <a href="settings.html#api-keys" class="text-wake-teal hover:underline">Settings &gt; API Keys</a>.
+        </p>
+
+        <!-- ==================== Discord ==================== -->
+        <h2 id="connect-discord" class="text-2xl font-bold mt-12 mb-4">Connect Discord</h2>
+
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">1</span>
+          <span><strong>Authorize</strong> &mdash; Go to <strong>Integrations &gt; Connect Discord</strong>, select your server, and click <strong>Authorize</strong>.</span>
+        </p>
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">2</span>
+          <span><strong>Configure channels</strong> &mdash; Run <code>/permaship channel &lt;role&gt;</code> in each channel. You need the <strong>Manage Server</strong> permission.</span>
+        </p>
+
+        <p class="mt-4">
+          Channel roles are the same as Slack: <code>bugs</code>, <code>features</code>, <code>all</code>, and
+          <code>announcements</code>.
+        </p>
+
+        <div class="docs-callout">
+          <p><strong>Important:</strong> Intake channels (channels that create tickets from messages) must be <strong>forum channels</strong>. Standard text channels are supported only for notifications.</p>
+        </div>
+
+        <h3 id="discord-creating-tickets" class="text-xl font-semibold mt-8 mb-3">Creating Tickets on Discord</h3>
+        <p>
+          Create a new <strong>forum post</strong> in an intake channel and PermaShip will convert it to a ticket
+          automatically. Alternatively, use the <code>/ship</code> slash command to open the creation form.
+        </p>
+
+        <h3 id="discord-live-updates" class="text-xl font-semibold mt-8 mb-3">Live Updates &amp; Interactive Approvals</h3>
+        <p>
+          Pipeline progress is posted as <strong>thread replies</strong> on the forum post. When approval is needed,
+          PermaShip sends an interactive message with <strong>Approve &amp; Push</strong> and
+          <strong>Reject &amp; Feedback</strong> buttons.
+        </p>
+
+        <h3 id="discord-commands" class="text-xl font-semibold mt-8 mb-3">All Commands</h3>
+<pre><code>/link                  # Link the current server to a project
+/ship                  # Open the ticket creation form
+/permaship channel     # Assign a role to this channel
+/permaship status      # Show connection & channel status
+/permaship disconnect  # Remove the Discord integration</code></pre>
+
+        <!-- ==================== GitHub ==================== -->
+        <h2 id="connect-github" class="text-2xl font-bold mt-12 mb-4">Connect GitHub</h2>
+
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">1</span>
+          <span><strong>OAuth</strong> &mdash; Go to <strong>Integrations &gt; Connect GitHub</strong> and authorize. We recommend installing the <strong>GitHub App</strong> for fine-grained permissions.</span>
+        </p>
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">2</span>
+          <span><strong>Add repositories</strong> &mdash; Head to the <a href="repositories.html" class="text-wake-teal hover:underline">Repos</a> page and add the repositories you want PermaShip to work with.</span>
+        </p>
+
+        <h3 id="github-permissions" class="text-xl font-semibold mt-8 mb-3">Required Permissions</h3>
+        <p>
+          If you use a <strong>fine-grained Personal Access Token</strong> instead of the GitHub App, grant these
+          repository permissions:
+        </p>
+        <table class="docs-table mt-4">
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Contents</strong></td>
+              <td>Read &amp; Write</td>
+            </tr>
+            <tr>
+              <td><strong>Pull requests</strong></td>
+              <td>Read &amp; Write</td>
+            </tr>
+            <tr>
+              <td><strong>Checks</strong></td>
+              <td>Read</td>
+            </tr>
+            <tr>
+              <td><strong>Actions</strong></td>
+              <td>Read</td>
+            </tr>
+            <tr>
+              <td><strong>Metadata</strong></td>
+              <td>Read</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="mt-4">
+          For a <strong>classic PAT</strong>, enable the <code>repo</code> and <code>read:checks</code> scopes.
+        </p>
+        <p class="mt-3">
+          Set your PAT under <a href="settings.html#git-credentials" class="text-wake-teal hover:underline">Settings &gt; Git Credentials</a>.
+        </p>
+
+        <!-- ==================== GitLab ==================== -->
+        <h2 id="connect-gitlab" class="text-2xl font-bold mt-12 mb-4">Connect GitLab</h2>
+
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">1</span>
+          <span><strong>OAuth</strong> &mdash; Go to <strong>Integrations &gt; Connect GitLab</strong> and click <strong>Authorize</strong>.</span>
+        </p>
+        <p class="flex items-start gap-3 mt-4">
+          <span class="docs-step-num">2</span>
+          <span><strong>Add repositories</strong> &mdash; Head to the <a href="repositories.html" class="text-wake-teal hover:underline">Repos</a> page and add your GitLab projects.</span>
+        </p>
+
+        <h3 id="gitlab-permissions" class="text-xl font-semibold mt-8 mb-3">Required Permissions</h3>
+        <p>
+          Grant the following scopes to your GitLab token:
+        </p>
+        <ul class="mt-2 mb-4 space-y-1">
+          <li><code>api</code> &mdash; full API access for creating merge requests, reading pipelines, and managing branches</li>
+          <li><code>read_repository</code> &mdash; clone and fetch repository contents</li>
+        </ul>
+        <p>
+          If you use a <strong>Project Access Token</strong>, assign it the <strong>Maintainer</strong> role so it can
+          push branches and manage merge requests.
+        </p>
+
+        <!-- ==================== Tool Integrations ==================== -->
+        <h2 id="tool-integrations" class="text-2xl font-bold mt-12 mb-4">Tool Integrations</h2>
+        <p>
+          Connect external services such as <strong>Sentry</strong>, <strong>Jira</strong>, and <strong>Linear</strong>
+          to give PermaShip richer context about errors, issues, and project status.
+        </p>
+
+        <h3 id="org-level-connections" class="text-xl font-semibold mt-8 mb-3">Org-Level Connections</h3>
+        <p>
+          Open the sidebar and navigate to <strong>Tool Integrations</strong>. From there you can connect providers
+          organized by category (error tracking, project management, etc.). Org-level connections are available to
+          all projects in your workspace.
+        </p>
+
+        <h3 id="project-level-access" class="text-xl font-semibold mt-8 mb-3">Project-Level Access</h3>
+        <p>
+          Within a project, click <strong>Add Integration</strong> to grant access to an org-level connection.
+          Configure each tool with the following options:
+        </p>
+        <ul class="mt-2 mb-4 space-y-1">
+          <li><strong>Access mode</strong> &mdash; <code>Read Only</code> or <code>Read + Write</code></li>
+          <li><strong>Pipeline steps</strong> &mdash; which steps (triage, plan, implement) can use the tool</li>
+          <li><strong>Require approval for writes</strong> &mdash; force a human approval before the agent writes data back to the external service</li>
+        </ul>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

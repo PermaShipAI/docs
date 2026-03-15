@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../js/cookie-consent.js?v=2" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets &amp; Approvals — Docs — PermaShip.ai</title>
+  <meta name="description" content="Create tickets, track execution progress, and manage approval workflows.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/brand/logos/container-checkmark.png">
+  <link rel="apple-touch-icon" href="../images/brand/logos/container-checkmark.png">
+  <link rel="stylesheet" href="../css/tailwind.css?v=2">
+  <link rel="stylesheet" href="../css/custom.css?v=4">
+  <link rel="stylesheet" href="../css/docs.css?v=2">
+</head>
+<body data-page="docs" data-doc-section="tickets" class="bg-harbor-navy text-dock-white font-sans antialiased">
+  <div id="nav-placeholder"></div>
+  <div id="docs-nav-placeholder"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <div id="docs-breadcrumb" class="mb-6"></div>
+    <div class="docs-layout">
+      <main class="docs-content min-w-0">
+        <div id="docs-mobile-toc" class="lg:hidden mb-8"></div>
+
+        <!-- ====== Tickets & Approvals ====== -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">Tickets &amp; Approvals</h1>
+
+        <!-- Tickets -->
+        <h2 id="tickets" class="text-2xl font-bold mt-12 mb-4">Tickets</h2>
+        <p>
+          The <strong>Tickets</strong> page lists every ticket in your project with filtering, sorting, and pagination
+          (25 tickets per page). Use filters to zero-in on what matters:
+        </p>
+
+        <div class="mt-6 mb-8">
+          <img src="images/tickets-list.png" alt="Tickets list with filtering, sorting, and status columns" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <ul class="mt-4 mb-4 space-y-1">
+          <li><strong>Status</strong> &mdash; <code>new</code>, <code>triaging</code>, <code>planning</code>, <code>implementing</code>, <code>ci_running</code>, <code>ready_for_review</code>, <code>failed</code>, <code>blocked</code></li>
+          <li><strong>Kind</strong> &mdash; Task, Bug, Feature, Improvement</li>
+          <li><strong>Priority</strong> &mdash; P1 through P5</li>
+          <li><strong>Search</strong> &mdash; free-text search across title and description</li>
+        </ul>
+        <div class="docs-callout">
+          <p><strong>Keyboard shortcuts:</strong> Press <code>j</code> / <code>k</code> to move between rows and <code>Enter</code> to open the selected ticket.</p>
+        </div>
+
+        <!-- Creating a Ticket -->
+        <h2 id="creating-tickets" class="text-2xl font-bold mt-12 mb-4">Creating a Ticket</h2>
+        <p>
+          Click <strong>New Ticket</strong> to open the creation form. Fill in the fields below and submit.
+        </p>
+        <table class="docs-table mt-4">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Required</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Title</strong></td>
+              <td>Yes</td>
+              <td>Short summary of the work (max 200 characters)</td>
+            </tr>
+            <tr>
+              <td><strong>Description</strong></td>
+              <td>Yes</td>
+              <td>Detailed description of the task, bug, or feature</td>
+            </tr>
+            <tr>
+              <td><strong>Kind</strong></td>
+              <td>Yes</td>
+              <td>Feature, Bug Fix, Task, Refactor, Documentation, or Test</td>
+            </tr>
+            <tr>
+              <td><strong>Repository</strong></td>
+              <td>Yes</td>
+              <td>Which connected repo the work targets</td>
+            </tr>
+            <tr>
+              <td><strong>Priority</strong></td>
+              <td>No</td>
+              <td>P1&ndash;P5; defaults to P3 when omitted</td>
+            </tr>
+            <tr>
+              <td><strong>Labels</strong></td>
+              <td>No</td>
+              <td>Comma-separated tags for categorisation</td>
+            </tr>
+            <tr>
+              <td><strong>Skip Push</strong></td>
+              <td>No</td>
+              <td>Implement the change locally without opening a pull request</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-6 mb-8">
+          <img src="images/create-ticket.png" alt="Create ticket form with title, description, kind, and repository fields" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <!-- Ticket Detail -->
+        <h2 id="ticket-detail" class="text-2xl font-bold mt-12 mb-4">Ticket Detail</h2>
+        <p>
+          Opening a ticket takes you to the <strong>Ticket Detail</strong> view, which auto-refreshes every 10 seconds
+          so you always see the latest state.
+        </p>
+
+        <div class="mt-6 mb-8">
+          <img src="images/ticket-detail.png" alt="Ticket detail page showing pipeline stepper, status, and conversation thread" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <h3 id="ticket-header" class="text-xl font-semibold mt-8 mb-3">Header</h3>
+        <p>
+          The header shows the ticket <strong>title</strong>, current <strong>status badge</strong>,
+          <strong>kind</strong>, <strong>priority</strong>, <strong>repository</strong>, and <strong>creation date</strong>.
+          Action buttons let you <strong>Edit</strong>, <strong>Retry</strong>, <strong>Fail</strong>, or <strong>Delete</strong> the ticket.
+        </p>
+
+        <h3 id="pipeline-stepper" class="text-xl font-semibold mt-8 mb-3">Pipeline Stepper</h3>
+        <p>
+          A visual stepper tracks the ticket through the autonomous pipeline:
+        </p>
+        <ul class="mt-2 mb-4 space-y-1">
+          <li>Triage</li>
+          <li>Plan</li>
+          <li>Implement</li>
+          <li>CI</li>
+          <li>Review</li>
+        </ul>
+        <p>
+          If a step fails, you can <strong>retry from that step</strong> without restarting the entire pipeline.
+        </p>
+
+        <h3 id="conversation-thread" class="text-xl font-semibold mt-8 mb-3">Conversation Thread</h3>
+        <p>
+          The conversation thread merges <strong>job output</strong>, <strong>human requests</strong>, and
+          <strong>comments</strong> into a single timeline. When the agent asks a question or requests approval,
+          you can <strong>Resolve</strong> or <strong>Expire</strong> the pending request directly from the thread.
+        </p>
+
+        <!-- Approvals -->
+        <h2 id="approvals" class="text-2xl font-bold mt-12 mb-4">Approvals</h2>
+        <p>
+          The <strong>Approvals</strong> page is a centralized inbox for every pending human request across all
+          tickets. It auto-refreshes every 10 seconds.
+        </p>
+
+        <div class="mt-6 mb-8">
+          <img src="images/approvals.png" alt="Approvals queue showing pending human requests with urgency indicators" class="rounded-lg border border-fog-gray/10 shadow-lg w-full" loading="lazy">
+        </div>
+
+        <p class="mt-3">
+          Cards are sorted <strong>oldest-first</strong> and display the request <strong>type</strong>,
+          <strong>wait time</strong> (with urgency indicators), and a <strong>prompt preview</strong>.
+        </p>
+
+        <h3 id="approval-requests" class="text-xl font-semibold mt-8 mb-3">Approval Requests</h3>
+        <p>For approval-type requests you can:</p>
+        <ul class="mt-2 mb-4 space-y-1">
+          <li><strong>Quick Review</strong> &mdash; jump to the ticket detail for full context</li>
+          <li><strong>Approve</strong> &mdash; allow the agent to proceed</li>
+          <li><strong>Reject</strong> &mdash; deny the action with optional feedback</li>
+          <li><strong>Expire</strong> &mdash; dismiss the request without action</li>
+        </ul>
+
+        <h3 id="question-requests" class="text-xl font-semibold mt-8 mb-3">Question &amp; Clarification Requests</h3>
+        <p>For question or clarification requests you can:</p>
+        <ul class="mt-2 mb-4 space-y-1">
+          <li><strong>Quick Review</strong> &mdash; jump to the ticket detail</li>
+          <li><strong>Send a Response</strong> &mdash; type your answer in the input field and click <strong>Send</strong></li>
+        </ul>
+
+        <!-- Approval Policies -->
+        <h2 id="approval-policies" class="text-2xl font-bold mt-12 mb-4">Approval Policies</h2>
+        <p>
+          Approval policies let you control <strong>when</strong> human approval is required. Configure them under
+          <a href="settings.html" class="text-wake-teal hover:underline">Settings</a> &gt; <strong>Add Policy</strong>.
+        </p>
+        <p class="mt-3">Available rules:</p>
+        <ul class="mt-2 mb-4 space-y-1">
+          <li><strong>Require approval before push</strong> &mdash; the agent must get a human sign-off before pushing code or opening a PR</li>
+          <li><strong>Auto-approve if max lines changed</strong> &mdash; skip approval when the diff is small (e.g. under 50 lines)</li>
+          <li><strong>Excluded paths</strong> &mdash; glob patterns for paths that never require approval (e.g. <code>docs/**</code>)</li>
+          <li><strong>Max total change size</strong> &mdash; upper bound on the overall diff size the agent may produce without approval</li>
+        </ul>
+
+      </main>
+      <aside id="docs-toc" class="hidden lg:block"></aside>
+    </div>
+    <div id="docs-prev-next" class="mt-16"></div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="../js/components.js?v=4"></script>
+  <script src="../js/docs-nav.js?v=1"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>
